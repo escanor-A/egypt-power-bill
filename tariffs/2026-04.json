@@ -1,0 +1,364 @@
+{
+  "version": "2026-04",
+  "source": "https://egyptera.org/ar/TarrifApril2026.aspx",
+  "unit": "piastre_per_kwh",
+  "categories": {
+    "residential": {
+      "key": "residential",
+      "label_en": "Residential",
+      "label_ar": "منزلي",
+      "flat_rate_piastres": null,
+      "segments": [
+        {
+          "name": "0-50",
+          "min_kwh": 0,
+          "max_kwh": 50,
+          "blocks": [
+            {
+              "upto_kwh": 50,
+              "rate_piastres": 68.0
+            }
+          ]
+        },
+        {
+          "name": "51-100",
+          "min_kwh": 50.0001,
+          "max_kwh": 100,
+          "blocks": [
+            {
+              "upto_kwh": 50,
+              "rate_piastres": 68.0
+            },
+            {
+              "upto_kwh": 100,
+              "rate_piastres": 78.0
+            }
+          ]
+        },
+        {
+          "name": "101-650",
+          "min_kwh": 100.0001,
+          "max_kwh": 650,
+          "blocks": [
+            {
+              "upto_kwh": 200,
+              "rate_piastres": 95.0
+            },
+            {
+              "upto_kwh": 350,
+              "rate_piastres": 155.0
+            },
+            {
+              "upto_kwh": 650,
+              "rate_piastres": 195.0
+            }
+          ]
+        },
+        {
+          "name": "651-1000",
+          "min_kwh": 650.0001,
+          "max_kwh": 1000,
+          "blocks": [
+            {
+              "upto_kwh": 1000,
+              "rate_piastres": 210.0
+            }
+          ]
+        },
+        {
+          "name": "over-1000",
+          "min_kwh": 1000.0001,
+          "max_kwh": null,
+          "blocks": [
+            {
+              "upto_kwh": null,
+              "rate_piastres": 258.0
+            }
+          ]
+        }
+      ],
+      "service_fee_bands": [
+        {
+          "upto_kwh": 50,
+          "fee_egp": 1.0
+        },
+        {
+          "upto_kwh": 100,
+          "fee_egp": 2.0
+        },
+        {
+          "upto_kwh": 200,
+          "fee_egp": 6.0
+        },
+        {
+          "upto_kwh": 350,
+          "fee_egp": 11.0
+        },
+        {
+          "upto_kwh": 650,
+          "fee_egp": 15.0
+        },
+        {
+          "upto_kwh": 1000,
+          "fee_egp": 25.0
+        },
+        {
+          "upto_kwh": null,
+          "fee_egp": 40.0
+        }
+      ],
+      "notes": "Segments reprice the whole month when the consumption crosses into the next one."
+    },
+    "commercial": {
+      "key": "commercial",
+      "label_en": "Shops and commercial",
+      "label_ar": "محلات وتجاري",
+      "flat_rate_piastres": null,
+      "segments": [
+        {
+          "name": "0-100",
+          "min_kwh": 0,
+          "max_kwh": 100,
+          "blocks": [
+            {
+              "upto_kwh": 100,
+              "rate_piastres": 162.0
+            }
+          ]
+        },
+        {
+          "name": "101-250",
+          "min_kwh": 100.0001,
+          "max_kwh": 250,
+          "blocks": [
+            {
+              "upto_kwh": 250,
+              "rate_piastres": 216.0
+            }
+          ]
+        },
+        {
+          "name": "251-1000",
+          "min_kwh": 250.0001,
+          "max_kwh": 1000,
+          "blocks": [
+            {
+              "upto_kwh": 600,
+              "rate_piastres": 264.0
+            },
+            {
+              "upto_kwh": 1000,
+              "rate_piastres": 274.0
+            }
+          ]
+        },
+        {
+          "name": "over-1000",
+          "min_kwh": 1000.0001,
+          "max_kwh": null,
+          "blocks": [
+            {
+              "upto_kwh": null,
+              "rate_piastres": 279.0
+            }
+          ]
+        }
+      ],
+      "service_fee_bands": [
+        {
+          "upto_kwh": 100,
+          "fee_egp": 5.0
+        },
+        {
+          "upto_kwh": 250,
+          "fee_egp": 15.0
+        },
+        {
+          "upto_kwh": 600,
+          "fee_egp": 20.0
+        },
+        {
+          "upto_kwh": 1000,
+          "fee_egp": 25.0
+        },
+        {
+          "upto_kwh": null,
+          "fee_egp": 40.0
+        }
+      ],
+      "notes": "A shop that stays open past the official closing hours during daylight saving is billed 20% higher on the energy charge (cabinet decision, July 2026)."
+    },
+    "code_meter": {
+      "key": "code_meter",
+      "label_en": "Code meters (unregistered)",
+      "label_ar": "عدادات كودية",
+      "flat_rate_piastres": 274.0,
+      "segments": [
+        {
+          "name": "all",
+          "min_kwh": 0,
+          "max_kwh": null,
+          "blocks": [
+            {
+              "upto_kwh": null,
+              "rate_piastres": 274.0
+            }
+          ]
+        }
+      ],
+      "service_fee_bands": [
+        {
+          "upto_kwh": 100,
+          "fee_egp": 5.0
+        },
+        {
+          "upto_kwh": 250,
+          "fee_egp": 15.0
+        },
+        {
+          "upto_kwh": 600,
+          "fee_egp": 20.0
+        },
+        {
+          "upto_kwh": 1000,
+          "fee_egp": 25.0
+        },
+        {
+          "upto_kwh": null,
+          "fee_egp": 40.0
+        }
+      ],
+      "notes": ""
+    },
+    "industrial_lv": {
+      "key": "industrial_lv",
+      "label_en": "Industrial, low voltage (380 V)",
+      "label_ar": "صناعي جهد منخفض",
+      "flat_rate_piastres": 274.0,
+      "segments": [
+        {
+          "name": "all",
+          "min_kwh": 0,
+          "max_kwh": null,
+          "blocks": [
+            {
+              "upto_kwh": null,
+              "rate_piastres": 274.0
+            }
+          ]
+        }
+      ],
+      "service_fee_bands": [
+        {
+          "upto_kwh": null,
+          "fee_egp": 15.0
+        }
+      ],
+      "notes": ""
+    },
+    "industrial_mv": {
+      "key": "industrial_mv",
+      "label_en": "Industrial, medium voltage (11-22 kV)",
+      "label_ar": "صناعي جهد متوسط",
+      "flat_rate_piastres": 255.0,
+      "segments": [
+        {
+          "name": "all",
+          "min_kwh": 0,
+          "max_kwh": null,
+          "blocks": [
+            {
+              "upto_kwh": null,
+              "rate_piastres": 255.0
+            }
+          ]
+        }
+      ],
+      "service_fee_bands": [
+        {
+          "upto_kwh": null,
+          "fee_egp": 35.0
+        }
+      ],
+      "notes": ""
+    },
+    "industrial_hv": {
+      "key": "industrial_hv",
+      "label_en": "Industrial, high voltage (33-66 kV)",
+      "label_ar": "صناعي جهد عالي",
+      "flat_rate_piastres": 205.0,
+      "segments": [
+        {
+          "name": "all",
+          "min_kwh": 0,
+          "max_kwh": null,
+          "blocks": [
+            {
+              "upto_kwh": null,
+              "rate_piastres": 205.0
+            }
+          ]
+        }
+      ],
+      "service_fee_bands": [
+        {
+          "upto_kwh": null,
+          "fee_egp": 35.0
+        }
+      ],
+      "notes": ""
+    },
+    "industrial_uhv": {
+      "key": "industrial_uhv",
+      "label_en": "Industrial, ultra high voltage (132-220 kV)",
+      "label_ar": "صناعي جهد فائق",
+      "flat_rate_piastres": 189.0,
+      "segments": [
+        {
+          "name": "all",
+          "min_kwh": 0,
+          "max_kwh": null,
+          "blocks": [
+            {
+              "upto_kwh": null,
+              "rate_piastres": 189.0
+            }
+          ]
+        }
+      ],
+      "service_fee_bands": [
+        {
+          "upto_kwh": null,
+          "fee_egp": 35.0
+        }
+      ],
+      "notes": ""
+    },
+    "irrigation": {
+      "key": "irrigation",
+      "label_en": "Irrigation, low voltage",
+      "label_ar": "ري جهد منخفض",
+      "flat_rate_piastres": 265.0,
+      "segments": [
+        {
+          "name": "all",
+          "min_kwh": 0,
+          "max_kwh": null,
+          "blocks": [
+            {
+              "upto_kwh": null,
+              "rate_piastres": 265.0
+            }
+          ]
+        }
+      ],
+      "service_fee_bands": [
+        {
+          "upto_kwh": null,
+          "fee_egp": 4.0
+        }
+      ],
+      "notes": ""
+    }
+  }
+}
