@@ -1,8 +1,18 @@
 """The tariff table, as published, with nothing rounded away.
 
 Rates are in piastres per kWh exactly as the regulator prints them (274.0 means
-EGP 2.74). The April 2026 table is the one in force when this was written:
-https://egyptera.org/ar/TarrifApril2026.aspx
+EGP 2.74).
+
+Two tables ship here. TARIFF_2026_04 is the full April 2026 table from the
+regulator: https://egyptera.org/ar/TarrifApril2026.aspx
+
+TARIFF_2026_08 is the current one. The Ministry of Electricity raised every
+residential tier by 12% from the July 2026 consumption (the August 2026
+invoice), leaving the first tier at 68 piastres; the commercial, industrial,
+code-meter and irrigation rates did not change. The regulator's page still
+shows the April table, so the residential numbers here are the announced 12%
+applied to it, checked against the bill tables the newspapers published on
+1 August 2026.
 """
 
 from __future__ import annotations
@@ -131,6 +141,8 @@ def _fee_bands(pairs) -> List[ServiceFeeBand]:
 
 # Customer service fee (مقابل خدمة العملاء), EGP per subscriber per month.
 _RES_FEE = _fee_bands([(50, 1.0), (100, 2.0), (200, 6.0), (350, 11.0), (650, 15.0), (1000, 25.0), (None, 40.0)])
+# The August 2026 residential tariff raised the customer service fee bands too.
+_RES_FEE_2026_08 = _fee_bands([(50, 3.0), (100, 6.0), (200, 12.0), (350, 20.0), (650, 50.0), (1000, 60.0), (None, 100.0)])
 _COM_FEE = _fee_bands([(100, 5.0), (250, 15.0), (600, 20.0), (1000, 25.0), (None, 40.0)])
 _HV_FEE = _fee_bands([(None, 35.0)])
 _LV_FEE = _fee_bands([(None, 15.0)])
@@ -217,6 +229,36 @@ TARIFF_2026_04 = Tariff(
         ),
     },
 )
+
+
+# Residential rates up 12% from the July 2026 consumption, first tier unchanged.
+# Commercial, industrial, code meters and irrigation are unchanged from April.
+TARIFF_2026_08 = Tariff(
+    version="2026-08",
+    source="https://egyptera.org/ar/TarrifApril2026.aspx + Ministry of Electricity statement, 31 July 2026",
+    categories=dict(
+        TARIFF_2026_04.categories,
+        residential=Category(
+            key="residential",
+            label_en="Residential",
+            label_ar="منزلي",
+            service_fee_bands=_RES_FEE_2026_08,
+            notes="Residential rates rose 12% from the July 2026 consumption (August 2026 invoice); "
+                  "the first tier is unchanged. Segments reprice the whole month when the "
+                  "consumption crosses into the next one.",
+            segments=[
+                Segment("0-50", 0, 50, [Block(50, 68.0)]),
+                Segment("51-100", 50.0001, 100, [Block(50, 68.0), Block(100, 87.36)]),
+                Segment("101-650", 100.0001, 650, [Block(200, 106.4), Block(350, 173.6), Block(650, 218.4)]),
+                Segment("651-1000", 650.0001, 1000, [Block(1000, 235.2)]),
+                Segment("over-1000", 1000.0001, None, [Block(None, 289.0)]),
+            ],
+        ),
+    ),
+)
+
+# The table the command line uses when --tariff is not given.
+DEFAULT_TARIFF = TARIFF_2026_08
 
 
 def load_tariff(path: str) -> Tariff:
