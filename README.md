@@ -52,8 +52,9 @@ Shops and commercial - 420 kWh - segment 251-1000
 
 ## The tariff, as published
 
-April 2026 table, Electricity Utility and Consumer Protection Regulatory Agency
-(https://egyptera.org/ar/TarrifApril2026.aspx). Rates in piastres per kWh:
+Rates in piastres per kWh, from the Electricity Utility and Consumer Protection
+Regulatory Agency (https://egyptera.org/ar/TarrifApril2026.aspx), with the
+residential increase of 31 July 2026 applied.
 
 | Category | Rate |
 | --- | --- |
@@ -63,19 +64,32 @@ April 2026 table, Electricity Utility and Consumer Protection Regulatory Agency
 | Low voltage (380 V) | 274 (irrigation 265, public lighting 274) |
 | Code meters | 274 |
 
-Residential segments: 0-50 at 68; 51-100 at 78; 101-650 with blocks 0-200 at 95, 201-350 at
-155, 351-650 at 195; 651-1000 at 210 for the whole month; above 1000 at 258.
+Residential segments, in force from the July 2026 consumption (the August 2026
+invoice). Every tier except the first went up 12%; the first tier stayed at 68
+piastres: 0-50 at 68; 51-100 at 87.36; 101-650 with blocks 0-200 at 106.4, 201-350
+at 173.6, 351-650 at 218.4; 651-1000 at 235.2 for the whole month; above 1000 at
+289.
+
+Those residential numbers are the announced 12% applied to the April table,
+because the regulator's page still shows April. They match the bill tables the
+Egyptian papers published on 1 August 2026 line for line (300 kWh = EGP 406.40,
+650 kWh = EGP 1,178.40, 1,001 kWh = EGP 2,992.89, fee included). The commercial,
+industrial, code-meter and irrigation rates did not change.
 
 Commercial segments: 0-100 at 162; 101-250 at 216; 251-1000 with 0-600 at 264 and 601-1000
 at 274; above 1000 at 279.
 
-Customer service fee (monthly, EGP): residential 1 / 2 / 6 / 11 / 15 / 25 / 40 by band;
+Customer service fee (monthly, EGP): residential 3 / 6 / 12 / 20 / 50 / 60 / 100 by band
+since the same August 2026 increase (it was 1 / 2 / 6 / 11 / 15 / 25 / 40 before);
 commercial 5 / 15 / 20 / 25 / 40 by band; medium, high and ultra high voltage 35; other low
 voltage uses 15; low voltage irrigation 4.
 
-The machine-readable copy of the table is in `tariffs/2026-04.json`, with the source URL in
-the file. When the regulator publishes a new table, add a new JSON file and pass
-`--tariff tariffs/<new>.json`; nothing in the code assumes April 2026.
+Two machine-readable copies ship with the tool: `tariffs/2026-08.json` (the
+default, residential up 12%) and `tariffs/2026-04.json` (for bills before that).
+Both carry their sources inside the file. For an older month, pass
+`--tariff tariffs/2026-04.json`; nothing in the code assumes either table, so
+when the regulator publishes the next one, add a JSON file and pass it the same
+way.
 
 ## The cliff, in one example
 
