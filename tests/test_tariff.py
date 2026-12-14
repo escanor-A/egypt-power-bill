@@ -3,7 +3,9 @@ import os
 import tempfile
 import unittest
 
-from powerbill.tariff import TARIFF_2026_04, TariffError, load_tariff
+from powerbill.bill import bill
+from powerbill.tariff import (DEFAULT_TARIFF, TARIFF_2026_04, TARIFF_2026_08, TariffError,
+                              load_tariff)
 
 
 class SegmentTests(unittest.TestCase):
@@ -68,3 +70,50 @@ class LoadTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class August2026Tests(unittest.TestCase):
+    """The residential table in force from the August 2026 invoice."""
+
+    def test_default_tariff_is_the_current_one(self):
+        self.assertEqual(DEFAULT_TARIFF.version, "2026-08")
+        self.assertIs(DEFAULT_TARIFF, TARIFF_2026_08)
+
+    def test_first_tier_unchanged(self):
+        residential = TARIFF_2026_08.category("residential")
+        self.assertAlmostEqual(bill(residential, 50).energy_egp, 34.0)
+
+    def test_published_bill_totals(self):
+        # Totals published for the August 2026 tariff, energy plus the customer
+        # service fee, checked against the bill tables printed on 1 August 2026.
+        residential = TARIFF_2026_08.category("residential")
+        published = {
+            50: 37.00, 100: 83.68, 150: 171.60, 200: 224.80, 250: 319.60,
+            300: 406.40, 350: 493.20, 450: 741.60, 650: 1178.40, 651: 1591.15,
+            800: 1941.60, 1000: 2412.00, 1001: 2992.89, 1200: 3568.00,
+        }
+        for kwh, total in published.items():
+            self.assertAlmostEqual(bill(residential, kwh).total_egp, total, places=2,
+                                   msg="%s kWh" % kwh)
+
+    def test_cliff_at_651_is_still_a_cliff(self):
+        residential = TARIFF_2026_08.category("residential")
+        self.assertGreater(bill(residential, 651).total_egp - bill(residential, 650).total_egp, 400)
+
+    def test_other_categories_did_not_move(self):
+        for key in ("commercial", "industrial_lv", "industrial_mv", "code_meter", "irrigation"):
+            old = TARIFF_2026_04.category(key)
+            new = TARIFF_2026_08.category(key)
+            self.assertEqual([s.as_dict() for s in old.segments],
+                             [s.as_dict() for s in new.segments], key)
+            self.assertEqual([b.as_dict() if hasattr(b, "as_dict") else b
+                              for b in old.service_fee_bands],
+                             [b for b in new.service_fee_bands], key)
+
+    def test_json_file_matches_the_code(self):
+        path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                            "tariffs", "2026-08.json")
+        loaded = load_tariff(path)
+        self.assertEqual(loaded.version, "2026-08")
+        self.assertEqual(loaded.as_dict()["categories"]["residential"],
+                         TARIFF_2026_08.as_dict()["categories"]["residential"])
