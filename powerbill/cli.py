@@ -12,11 +12,11 @@ from typing import List, Optional, Sequence
 from .bill import audit, bill, cliff, marginal_cost
 from .report import ReportContext, money, write_report
 from .solar import DEFAULT_COST_PER_KWP_EGP, DEFAULT_YIELD_KWH_PER_KWP_YEAR, solar_case
-from .tariff import TARIFF_2026_04, Tariff, load_tariff
+from .tariff import DEFAULT_TARIFF, Tariff, load_tariff
 
 
 def _tariff(path: Optional[str]) -> Tariff:
-    return load_tariff(path) if path else TARIFF_2026_04
+    return load_tariff(path) if path else DEFAULT_TARIFF
 
 
 def notes_for(tariff: Tariff, lang: str = "en") -> List[str]:
